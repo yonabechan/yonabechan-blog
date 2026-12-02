@@ -24,11 +24,20 @@ staged=$(git diff --cached --name-only --diff-filter=ACM)
 imgs=$(printf '%s\n' "$staged" | grep -Ei '\.(jpe?g|png|heic|webp|tiff?)$' || true)
 if [ -n "$imgs" ]; then
   if ! command -v exiftool >/dev/null 2>&1; then
-    echo "[pre-commit] 画像があるのに exiftool がありません。sudo apt install -y libimage-exiftool-perl を実行してください。" >&2
+    echo "[pre-commit] 画像があるのに exiftool がありません。sudo apt install -y libimage-exiftool-perl を実行してください（WebPを扱うなら exiftool.org の最新版を入れる）。" >&2
     exit 1
   fi
   while IFS= read -r f; do
-    exiftool -overwrite_original -all= -tagsfromfile @ -Orientation "$f" >/dev/null
+    if ! exiftool -overwrite_original -all= -tagsfromfile @ -Orientation "$f" >/dev/null; then
+      echo "[pre-commit] メタデータを削除できませんでした：$f（exiftool $(exiftool -ver)）" >&2
+      case "$f" in
+        *.[wW][eE][bB][pP])
+          echo "[pre-commit] 古いexiftool（apt版 12.40 など）はWebPに書き込めません。" >&2
+          echo "[pre-commit] exiftool.org の最新版を ~/.local/opt に展開し、~/.local/bin/exiftool にリンクしてください（PATHで先に来るようにする）。" >&2
+          ;;
+      esac
+      exit 1
+    fi
     git add "$f"
     echo "[pre-commit] メタデータを削除：$f"
   done <<< "$imgs"
