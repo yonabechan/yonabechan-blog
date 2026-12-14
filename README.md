@@ -16,19 +16,21 @@ flowchart LR
   pages --> site["yonabechan.com"]
 ```
 
-- **記事**：新しい記事は Markdown で書きます。Astro 導入前の記事は HTML のまま `public/posts/` に置いていて、書き換えません。
+- **記事**：新しい記事は Markdown で書きます。Astro 導入前の記事は HTML のまま `public/posts/` に置いていて、本文は書き換えません（`<head>` やフッターなど全ページ共通の部分は直します）。
 - **一覧**：トップと記事一覧は、HTML 記事と Markdown 記事を合わせて新しい順に自動で並べます。
 - **公開**：`.github/workflows/deploy.yml` が `main` への push でビルドし、`dist/` を GitHub Pages に公開します。外部の Action はコミットの SHA で固定しています。
+- **更新**：Dependabot が毎週月曜に npm と GitHub Actions の更新PRを作ります。Actions の更新PRでも「SHA で固定し、同じ行にバージョンのコメントを書く」形は保たれます。
 
 ## ディレクトリ
 
 | 場所 | 中身 |
 |---|---|
 | `src/content/blog/` | Markdown の記事（ファイル名が URL になる：`/posts/<ファイル名>.html`） |
-| `src/pages/` | トップ・記事一覧・Markdown 記事のページ |
+| `src/pages/` | トップ・記事一覧・Markdown 記事・このサイトについて（about）のページ |
 | `src/layouts/` | 共通のヘッダー・フッターと記事のレイアウト |
 | `src/lib/posts.ts` | HTML 記事と Markdown 記事を集めて並べる処理 |
-| `public/` | そのまま配信するファイル（既存の HTML 記事・CSS・画像・CNAME） |
+| `public/` | そのまま配信するファイル（既存の HTML 記事・CSS・画像・フォント・CNAME） |
+| `public/fonts/` | 見出し用の Poppins（500/600/700、latin のみ）とライセンス（OFL.txt） |
 | `.githooks/` | pre-commit hook |
 
 ## 記事の書き方

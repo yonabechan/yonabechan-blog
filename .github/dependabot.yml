@@ -1,0 +1,13 @@
+# 依存関係と Actions の更新PRを、毎週月曜に Dependabot に作ってもらう
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+  - package-ecosystem: github-actions
+    directory: "/" # .github/workflows が対象になる
+    schedule:
+      interval: weekly
+      day: monday

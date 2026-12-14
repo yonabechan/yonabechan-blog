@@ -17,9 +17,6 @@ const { title, description, active, noindex = false } = Astro.props;
   <title>{title}</title>
   <meta name="description" content={description}>
   {noindex && <meta name="robots" content="noindex">}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -41,7 +38,7 @@ const { title, description, active, noindex = false } = Astro.props;
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 yonabechan</p>
+      <p>&copy; 2026 yonabechan ・ <a href="/about.html">このサイトについて</a></p>
     </div>
   </footer>
 </body>
